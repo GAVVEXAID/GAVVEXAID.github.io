@@ -2618,6 +2618,11 @@
       top: 0 !important; left: 0 !important; right: 0 !important; bottom: auto !important;
       height: 100vh !important; height: 100dvh !important; height: var(--app-h, 100dvh) !important;
     }
+    /* v29：全螢幕或從主畫面開啟時，高度至少撐滿整個螢幕（iOS 回報舊高度時的保險） */
+    html.is-fullbleed .tv-shell, html.is-fs .tv-shell {
+      height: 100vh !important; height: max(var(--app-h, 0px), 100lvh) !important;
+    }
+    html.is-fullbleed, html.is-fullbleed body { min-height: 100lvh; }
     /* =====================================================================
        v19：更優雅的童話電影開場（電影黑邊、暗角、城堡後方柔光、金色花飾標題、較柔和的煙火）
        ===================================================================== */
@@ -7581,12 +7586,20 @@
   (function () {
     const root = document.documentElement;
     const fsEl = () => document.fullscreenElement || document.webkitFullscreenElement;
+    // v29：「加入主畫面」開啟（standalone）也和全螢幕一樣以螢幕尺寸為準
+    const standalone = () => (window.matchMedia && (matchMedia("(display-mode: standalone)").matches || matchMedia("(display-mode: fullscreen)").matches)) || window.navigator.standalone === true;
+    const isLandscape = () => {
+      try { if (screen.orientation && screen.orientation.type) return screen.orientation.type.indexOf("landscape") === 0; } catch (e) {}
+      if (typeof window.orientation === "number") return Math.abs(window.orientation) === 90;
+      return window.innerWidth > window.innerHeight;
+    };
     function measure() {
       let h = window.innerHeight;
       if (window.visualViewport) h = Math.max(h, Math.round(window.visualViewport.height));
-      if (fsEl() && window.screen) {
+      root.classList.toggle("is-fullbleed", !!fsEl() || standalone());
+      if ((fsEl() || standalone()) && window.screen) {
         // 全螢幕時以螢幕尺寸為準（iOS 的 screen 永遠是直向數值，所以依方向取短邊或長邊）
-        const sw = screen.width, sh = screen.height, landscape = window.innerWidth > window.innerHeight;
+        const sw = screen.width, sh = screen.height, landscape = isLandscape();
         h = Math.max(h, landscape ? Math.min(sw, sh) : Math.max(sw, sh));
       }
       root.style.setProperty("--app-h", h + "px");
