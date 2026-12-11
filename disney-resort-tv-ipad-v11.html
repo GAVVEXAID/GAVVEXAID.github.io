@@ -2749,6 +2749,13 @@
     /* 結尾：柔和的金色溶接，不再生硬淡出 */
     #introFilm svg.fi-aerial-svg { overflow: visible; }
     .film.fade-out { opacity: 0; transform: scale(1.04); filter: brightness(1.35) saturate(1.1); transition: opacity 1.3s ease, transform 1.4s ease, filter 1.3s ease; pointer-events: none; }
+    /* v30：瀏海／動態島安全邊距 —— 各頁面是絕對定位鋪滿的，安全邊距要直接加在頁面上才有效 */
+    .page-view:not(#page-vacation) { padding-left: var(--sa-l); padding-right: var(--sa-r); box-sizing: border-box; }
+    #page-vacation .vacation-stage { padding-left: var(--sa-l); padding-right: var(--sa-r); box-sizing: border-box; }
+    /* v30：手機橫向（矮螢幕）時，倒數區塊改成貼上方排列，讓出城堡前那一排角色 */
+    @media (max-height: 460px) and (orientation: landscape) {
+      #page-vacation .vacation-stage { justify-content: flex-start !important; padding-top: 2px !important; }
+    }
   </style>
 </head>
 <body>
