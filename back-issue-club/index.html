@@ -258,9 +258,7 @@ footer{border-top:var(--bd);background:var(--card);padding:22px 0 104px;font-siz
       <div class="chips" id="chips"></div>
       <label class="f"><span>搜尋書名、角色、期數、標籤</span><input id="q" type="search" placeholder="蜘蛛人、Batman、Cable" autocomplete="off"></label>
       <div class="selects">
-        <label><span>等級與價格</span><select id="fGrade">
-          <option value="">全部等級</option><option value="A">A級熱門 $350+</option><option value="B">B級常規 $200–$280</option>
-          <option value="C">C級／盲包 每本 $100–$150</option><option value="H">精裝與合訂本 $450+</option></select></label>
+        <label><span>價格</span><select id="fPrice"><option value="">全部價格</option><option value="0-199">$199 以下</option><option value="200-299">$200–$299</option><option value="300-399">$300–$399</option><option value="400-">$400 以上</option></select></label>
         <label><span>排序</span><select id="fSort"><option value="new">最新上架</option><option value="low">價格低到高</option><option value="high">價格高到低</option><option value="hot">熱門優先</option></select></label>
       </div>
       <div class="count"><span id="count" aria-live="polite"></span><button class="btn r sm" id="clear" data-act="clear">清除篩選</button></div>
@@ -333,7 +331,7 @@ footer{border-top:var(--bd);background:var(--card);padding:22px 0 104px;font-siz
   <label class="f full"><span>書名與期數（必填）</span><input name="title" required="" maxlength="90"></label>
   <label class="f"><span>廠牌</span><select name="pub"><option>Marvel</option><option>DC</option><option>Image</option><option value="Indie">獨立廠牌</option><option value="Mixed">綜合／不限</option></select></label>
   <label class="f"><span>類型</span><select name="type"><option value="single">單行本</option><option value="blind">驚喜盲包</option><option value="tpb">精裝／合訂本</option></select></label>
-  <label class="f full"><span>等級</span><select name="grade"><option value="A">A級 熱門</option><option value="B">B級 常規</option><option value="C">C級 入門</option></select></label>
+  <label class="f full"><span>等級（只有你看得到）</span><select name="grade"><option value="A">A級 熱門</option><option value="B">B級 常規</option><option value="C">C級 入門</option></select></label>
   <label class="f"><span>售價（必填）</span><input name="price" type="number" inputmode="numeric" min="0" required=""></label>
   <label class="f"><span>成本</span><input name="cost" type="number" inputmode="decimal" min="0" step="any"></label>
   <div class="out full" id="mOut" aria-live="polite"></div>
@@ -353,7 +351,7 @@ footer{border-top:var(--bd);background:var(--card);padding:22px 0 104px;font-siz
 
 <!-- 商品資料：後台「下載上線版」會改寫這一段 -->
 <script type="application/json" id="vault-data">
-{"public":true,"publishedAt":1798662530764,"settings":{"name":"Back Issue Club 美漫挖寶所","tagline":"從美國挖回來的老漫畫，每一本都等著被你翻開！","ig":"ren_w.j.x__","threads":"ren_w.j.x__","ship":38,"free":0,"pack":"每本裝入 OPP 透明保護袋，再用 A4 瓦楞紙板加固防折，7-11 賣貨便寄出。","store":"https://myship.7-11.com.tw/cart/confirm/GM2612312077691","state":"皆為美國進口的二手原版漫畫，會有自然的歲月痕跡。想先看實拍細節，歡迎私訊。"},"products":[{"id":"spider-man-1","title":"蜘蛛人經典刊 #1","pub":"Marvel","type":"single","grade":"A","year":"1990","price":380,"was":0,"stock":1,"books":1,"hot":true,"tags":"蜘蛛人, Spider-Man, Peter Parker","note":"","link":"","img":"","added":9},{"id":"x-men-1","title":"X戰警 #1","pub":"Marvel","type":"single","grade":"A","year":"1991","price":350,"was":0,"stock":1,"books":1,"hot":true,"tags":"X戰警, X-Men, 金鋼狼, Wolverine, 萬磁王, Magneto","note":"","link":"","img":"","added":8},{"id":"batman-classic","title":"蝙蝠俠經典封面","pub":"DC","type":"single","grade":"B","year":"1989","price":240,"was":0,"stock":1,"books":1,"hot":false,"tags":"蝙蝠俠, Batman, 高譚市, Gotham","note":"","link":"","img":"","added":7},{"id":"venom-special","title":"猛毒 Venom 特刊","pub":"Marvel","type":"single","grade":"A","year":"1993","price":360,"was":0,"stock":1,"books":1,"hot":true,"tags":"猛毒, Venom, Eddie Brock, 蜘蛛人","note":"","link":"","img":"","added":6},{"id":"tmnt-retro","title":"忍者龜 TMNT 懷舊刊","pub":"Image","type":"single","grade":"B","year":"1996","price":250,"was":0,"stock":1,"books":1,"hot":false,"tags":"忍者龜, TMNT, Ninja Turtles","note":"","link":"","img":"","added":5},{"id":"cable-1","title":"機堡 Cable #1","pub":"Marvel","type":"single","grade":"B","year":"1993","price":220,"was":0,"stock":1,"books":1,"hot":false,"tags":"機堡, Cable, X戰警, X-Force","note":"","link":"","img":"","added":4},{"id":"death-of-superman","title":"超人之死 Death of Superman","pub":"DC","type":"single","grade":"A","year":"1992","price":420,"was":0,"stock":1,"books":1,"hot":true,"tags":"超人, Superman, 毀滅日, Doomsday","note":"","link":"","img":"","added":3},{"id":"mystery-pack-3","title":"驚喜美漫盲包（3本入）","pub":"Mixed","type":"blind","grade":"C","year":"年份隨機","price":300,"was":0,"stock":5,"books":3,"hot":true,"tags":"盲包, 福袋, Marvel, DC","note":"3 本入，保證 1 本 Marvel 或 DC，另加 2 本精選。\n內容隨機，每包都不一樣。","link":"","img":"","added":2},{"id":"tpb-hc","title":"熱門角色精裝合訂本（TPB/HC）","pub":"Mixed","type":"tpb","grade":"A","year":"2000s","price":580,"was":0,"stock":1,"books":1,"hot":false,"tags":"精裝, 合訂本, TPB, HC","note":"收錄完整故事線，適合一次看完。","link":"","img":"","added":1}]}
+{"public":true,"publishedAt":1798664395413,"settings":{"name":"Back Issue Club 美漫挖寶所","tagline":"從美國挖回來的老漫畫，每一本都等著被你翻開！","ig":"ren_w.j.x__","threads":"ren_w.j.x__","ship":38,"free":0,"pack":"每本裝入 OPP 透明保護袋，再用 A4 瓦楞紙板加固防折，7-11 賣貨便寄出。","store":"https://myship.7-11.com.tw/cart/confirm/GM2612312077691","state":"皆為美國進口的二手原版漫畫，會有自然的歲月痕跡。想先看實拍細節，歡迎私訊。"},"products":[{"id":"spider-man-1","title":"蜘蛛人經典刊 #1","pub":"Marvel","type":"single","year":"1990","price":380,"was":0,"stock":1,"books":1,"hot":true,"tags":"蜘蛛人, Spider-Man, Peter Parker","note":"","link":"","img":"","added":9},{"id":"x-men-1","title":"X戰警 #1","pub":"Marvel","type":"single","year":"1991","price":350,"was":0,"stock":1,"books":1,"hot":true,"tags":"X戰警, X-Men, 金鋼狼, Wolverine, 萬磁王, Magneto","note":"","link":"","img":"","added":8},{"id":"batman-classic","title":"蝙蝠俠經典封面","pub":"DC","type":"single","year":"1989","price":240,"was":0,"stock":1,"books":1,"hot":false,"tags":"蝙蝠俠, Batman, 高譚市, Gotham","note":"","link":"","img":"","added":7},{"id":"venom-special","title":"猛毒 Venom 特刊","pub":"Marvel","type":"single","year":"1993","price":360,"was":0,"stock":1,"books":1,"hot":true,"tags":"猛毒, Venom, Eddie Brock, 蜘蛛人","note":"","link":"","img":"","added":6},{"id":"tmnt-retro","title":"忍者龜 TMNT 懷舊刊","pub":"Image","type":"single","year":"1996","price":250,"was":0,"stock":1,"books":1,"hot":false,"tags":"忍者龜, TMNT, Ninja Turtles","note":"","link":"","img":"","added":5},{"id":"cable-1","title":"機堡 Cable #1","pub":"Marvel","type":"single","year":"1993","price":220,"was":0,"stock":1,"books":1,"hot":false,"tags":"機堡, Cable, X戰警, X-Force","note":"","link":"","img":"","added":4},{"id":"death-of-superman","title":"超人之死 Death of Superman","pub":"DC","type":"single","year":"1992","price":420,"was":0,"stock":1,"books":1,"hot":true,"tags":"超人, Superman, 毀滅日, Doomsday","note":"","link":"","img":"","added":3},{"id":"mystery-pack-3","title":"驚喜美漫盲包（3本入）","pub":"Mixed","type":"blind","year":"年份隨機","price":300,"was":0,"stock":5,"books":3,"hot":true,"tags":"盲包, 福袋, Marvel, DC","note":"3 本入，保證 1 本 Marvel 或 DC，另加 2 本精選。\n內容隨機，每包都不一樣。","link":"","img":"","added":2},{"id":"tpb-hc","title":"熱門角色精裝合訂本（TPB/HC）","pub":"Mixed","type":"tpb","year":"2000s","price":580,"was":0,"stock":1,"books":1,"hot":false,"tags":"精裝, 合訂本, TPB, HC","note":"收錄完整故事線，適合一次看完。","link":"","img":"","added":1}]}
 </script>
 
 <script>
@@ -376,7 +374,7 @@ const PUB = {Marvel:"Marvel", DC:"DC", Image:"Image", Indie:"獨立廠牌", Mixe
 const TYPE = {single:"單行本", blind:"盲包", tpb:"精裝"};
 /* 舊版範例文字：還原舊資料時自動換新 */
 const OLD_TAG = "80s–2000s 美國原版美漫・每本含保護袋與硬紙板出貨", OLD_NOTES = new Set(["封面色澤飽和，書角銳利，內頁無缺頁、無塗寫。","整體平整，書脊無明顯壓痕，內頁乾淨。","書脊有輕微翻閱痕跡，封面完整，內頁微黃。","封面亮面保存良好，書角輕微磨損，內頁乾淨。","邊緣有些微使用痕跡，釘書針無鏽，可正常翻閱。","封面良好，書脊有一兩處細小壓痕，內頁完整。","90 年代代表性事件刊，封面平整，內頁無缺頁。","3 本入，保證 1 本 Marvel 或 DC，另加 2 本精選。\n內容隨機，每包書況不一，但都能完整閱讀。","收錄完整故事線，適合一次看完。書衣邊緣有輕微磨損，內頁乾淨。"]);
-const CATS = [["all","全部"],["Marvel","Marvel"],["DC","DC"],["indie","Image & 獨立廠牌"],["tmnt","忍者龜 TMNT"],["blind","驚喜盲包"]];
+const CATS = [["all","全部"],["Marvel","Marvel"],["DC","DC"],["indie","Image & 獨立廠牌"],["tmnt","忍者龜 TMNT"],["tpb","精裝合訂本"],["blind","驚喜盲包"]];
 const ALIAS = [["蜘蛛人","spiderman"],["蝙蝠俠","batman"],["超人","superman"],["猛毒","venom"],["忍者龜","tmnt"],["機堡","cable"],["x戰警","xmen"],["金鋼狼","wolverine"],["死侍","deadpool"],["鋼鐵人","ironman"],["美國隊長","captainamerica"],["浩克","hulk"],["小丑","joker"],["神力女超人","wonderwoman"],["閃電俠","flash"],["閃靈悍將","spawn"],["雷神","thor"],["懲罰者","punisher"],["夜魔俠","daredevil"]];
 
 /* ---------- 資料 ---------- */
@@ -402,7 +400,7 @@ function normSettings(s){
 }
 const newId = () => "cv-" + Date.now().toString(36) + Math.random().toString(36).slice(2, 5);
 const norm = d => ({settings: normSettings(d.settings), products: (Array.isArray(d.products) ? d.products : []).map(normProduct)});
-const publicPart = d => ({settings: d.settings, products: d.products.map(({cost, sales, ...p}) => p)});
+const publicPart = d => ({settings: d.settings, products: d.products.map(({cost, sales, grade, ...p}) => p)});
 
 const RAW = JSON.parse($("#vault-data").textContent);
 const BAKED = {public: !!RAW.public, publishedAt: num(RAW.publishedAt), ...norm(RAW)};
@@ -493,7 +491,7 @@ document.addEventListener("error", e => {
   const p = find(el.dataset.pid) || draftForPreview(); const t = document.createElement("template"); t.innerHTML = placeholder(p); el.replaceWith(t.content);
 }, true);
 const pubTag = p => `<span class="tag ${p.pub === "Marvel" ? "r" : p.pub === "DC" ? "b" : "k"}">${PUB[p.pub]}</span>`;
-const kindTag = p => p.type === "blind" ? `<span class="tag y">盲包</span>` : p.type === "tpb" ? `<span class="tag k">精裝</span>` : `<span class="tag ${p.grade === "A" ? "r" : ""}">${p.grade}級</span>`;
+const kindTag = p => p.type === "blind" ? `<span class="tag y">盲包</span>` : p.type === "tpb" ? `<span class="tag k">精裝</span>` : "";
 const tagsOf = p => (p.pub === "Mixed" ? "" : pubTag(p)) + kindTag(p) + (p.hot ? `<span class="tag y">熱門</span>` : "") + (p.was > p.price ? `<span class="tag r">特價</span>` : "");
 const unit = p => p.type === "blind" ? "組" : "本";
 const stockTxt = p => p.stock === 1 ? `現貨僅1${unit(p)}` : `現貨${p.stock}${unit(p)}`;
@@ -507,14 +505,14 @@ const social = (v, base) => { v = v.trim(); return !v ? "" : httpUrl(v) || (/^@?
 /* ---------- 買家前台 ---------- */
 const key = s => s.toLowerCase().replace(/[^\p{L}\p{N}#]/gu, "");
 function hit(p, q){
-  const hay = key([p.title, PUB[p.pub], TYPE[p.type], p.grade + "級", p.year, p.tags].join(" "));
+  const hay = key([p.title, PUB[p.pub], TYPE[p.type], p.year, p.tags].join(" "));
   return q.trim().split(/[\s,，、]+/).map(key).filter(Boolean).every(t => {
     if (/^#\d+$/.test(t)) return new RegExp(t + "(?!\\d)").test(hay);
     const alts = ALIAS.find(a => a.includes(t)) || [t]; return alts.some(a => hay.includes(a));
   });
 }
-const inCat = p => ({all:true, Marvel:p.pub === "Marvel", DC:p.pub === "DC", indie:p.pub === "Image" || p.pub === "Indie", tmnt:/忍者龜|tmnt/i.test(p.title + p.tags), blind:p.type === "blind"}[cat]);
-const inGrade = (p, g) => !g || (g === "H" ? p.type === "tpb" : g === "C" ? p.type === "blind" || (p.type === "single" && p.grade === "C") : p.type === "single" && p.grade === g);
+const inCat = p => ({all:true, Marvel:p.pub === "Marvel", DC:p.pub === "DC", indie:p.pub === "Image" || p.pub === "Indie", tmnt:/忍者龜|tmnt/i.test(p.title + p.tags), tpb:p.type === "tpb", blind:p.type === "blind"}[cat]);
+const inPrice = (p, v) => { if (!v) return true; const [a, b] = v.split("-"); return p.price >= +a && (!b || p.price < +b + 1); };
 function renderShop(){
   const s = db.settings;
   const sp = s.name.match(/^([\x20-\x7e]*[A-Za-z0-9!?.&'-])\s+([^\x00-\x7e].*)$/), main = sp ? sp[1] : s.name, sub = sp ? sp[2] : "";
@@ -532,9 +530,9 @@ function renderShop(){
   renderGrid();
 }
 function renderGrid(){
-  const q = $("#q").value, g = $("#fGrade").value, sort = $("#fSort").value;
+  const q = $("#q").value, g = $("#fPrice").value, sort = $("#fSort").value;
   const by = {new:(a, b) => b.added - a.added, low:(a, b) => a.price - b.price, high:(a, b) => b.price - a.price, hot:(a, b) => b.hot - a.hot || b.added - a.added}[sort];
-  const list = db.products.filter(p => inCat(p) && inGrade(p, g) && hit(p, q)).sort((a, b) => (a.stock < 1) - (b.stock < 1) || by(a, b));
+  const list = db.products.filter(p => inCat(p) && inPrice(p, g) && hit(p, q)).sort((a, b) => (a.stock < 1) - (b.stock < 1) || by(a, b));
   $("#count").textContent = `共 ${list.length} 件商品`;
   $("#clear").hidden = !(q || g || cat !== "all");
   $("#grid").innerHTML = list.map(p => `<article class="card ${p.stock < 1 ? "is-sold" : ""}">
@@ -635,7 +633,7 @@ function renderAdmin(){
 function renderRows(){
   const q = $("#aq").value;
   $("#rows").innerHTML = db.products.filter(p => hit(p, q)).sort((a, b) => b.added - a.added).map(p => { const m = profit(p); return `<li><div class="thumb">${pic(p)}</div>
-    <div style="min-width:0"><h3>${esc(p.title)}</h3><div class="nums"><span>售價 <b>${money(p.price)}</b></span><span>成本 <b>${p.cost === null ? "未填" : money(p.cost)}</b></span>${m === null ? "" : `<span class="${m < 0 ? "neg" : "pos"}">毛利 <b>${money(m)}${p.price ? `（${Math.round(m / p.price * 100)}%）` : ""}</b></span>`}<span>庫存 <b>${p.stock}</b></span>${p.sales.length ? `<span>已售 <b>${p.sales.length}</b></span>` : ""}</div></div>
+    <div style="min-width:0"><h3>${esc(p.title)}</h3><div class="nums"><span>等級 <b>${p.grade}</b></span><span>售價 <b>${money(p.price)}</b></span><span>成本 <b>${p.cost === null ? "未填" : money(p.cost)}</b></span>${m === null ? "" : `<span class="${m < 0 ? "neg" : "pos"}">毛利 <b>${money(m)}${p.price ? `（${Math.round(m / p.price * 100)}%）` : ""}</b></span>`}<span>庫存 <b>${p.stock}</b></span>${p.sales.length ? `<span>已售 <b>${p.sales.length}</b></span>` : ""}</div></div>
     <div class="ra">${p.stock > 0 ? `<button class="btn sm g" data-act="sell" data-id="${p.id}">售出 1 ${unit(p)}</button>` : `<span class="tag k" style="align-self:center">已售出</span>`}${p.stock > 0 && !linkOf(p) ? `<button class="btn sm y" data-act="addLink" data-id="${p.id}">補賣貨便連結</button>` : ""}<button class="btn sm" data-act="edit" data-id="${p.id}">編輯</button><button class="btn sm" data-act="dup" data-id="${p.id}">複製一筆</button><button class="btn sm r" data-act="del" data-id="${p.id}">刪除</button></div></li>`; }).join("") || `<li style="display:block">沒有商品。</li>`;
 }
 function fillSettings(){ const f = $("#setForm"); for (const [k, v] of Object.entries(db.settings)) if (f.elements[k]) f.elements[k].value = v; }
@@ -724,7 +722,7 @@ const blank = {title:"", pub:"Marvel", type:"single", grade:"B", price:"", cost:
 const ACT = {
   top(){ scrollTo({top:0}); }, mode(b){ setMode(b.dataset.v); }, close(b){ b.closest("dialog").close(); },
   cat(b){ cat = b.dataset.v; document.querySelectorAll(".chip").forEach(c => c.setAttribute("aria-pressed", c.dataset.v === cat)); renderGrid(); },
-  clear(){ $("#q").value = $("#fGrade").value = ""; cat = "all"; renderShop(); },
+  clear(){ $("#q").value = $("#fPrice").value = ""; cat = "all"; renderShop(); },
   open(b){ openItem(b.dataset.id); },
   add(b){ setQty(b.dataset.id, 1); toast("已加入購物車"); },
   cart(){ renderCart(); openDlg("#dCart"); },
@@ -744,14 +742,14 @@ const ACT = {
   copyList(){ const t = listText(), n = [...t].length; copy(t, n > 500 ? `已複製 ${n} 字，超過 Threads 單則 500 字，請分段貼` : `已複製清單（${n} 字）`); },
   publish,
   backup(){ download(`back-issue-club-backup-${new Date().toLocaleDateString("sv")}.json`, JSON.stringify(db), "application/json"); toast("已下載完整備份（含成本）"); },
-  loadOnline(){ const mine = new Map(db.products.map(p => [p.id, p])); if (change(() => { db = norm({settings:BAKED.settings, products:BAKED.products.map(p => ({...p, cost:mine.get(p.id)?.cost ?? null, sales:mine.get(p.id)?.sales ?? []}))}); lastExport = BAKED.publishedAt; }, "已載入線上版")) fillSettings(); }
+  loadOnline(){ const mine = new Map(db.products.map(p => [p.id, p])); if (change(() => { db = norm({settings:BAKED.settings, products:BAKED.products.map(p => ({...p, cost:mine.get(p.id)?.cost ?? null, grade:mine.get(p.id)?.grade ?? p.grade, sales:mine.get(p.id)?.sales ?? []}))}); lastExport = BAKED.publishedAt; }, "已載入線上版")) fillSettings(); }
 };
 document.addEventListener("click", e => {
   const b = e.target.closest("[data-act]"); if (b) return ACT[b.dataset.act](b);
   if (e.target.tagName === "DIALOG" && e.target.id !== "dEdit") e.target.close();
 });
 document.querySelectorAll("dialog").forEach(d => d.addEventListener("close", () => { if (!document.querySelector("dialog[open]")) document.body.classList.remove("lock"); }));
-$("#q").addEventListener("input", renderGrid); $("#fGrade").addEventListener("change", renderGrid); $("#fSort").addEventListener("change", renderGrid); $("#aq").addEventListener("input", renderRows);
+$("#q").addEventListener("input", renderGrid); $("#fPrice").addEventListener("change", renderGrid); $("#fSort").addEventListener("change", renderGrid); $("#aq").addEventListener("input", renderRows);
 
 /* ---------- 啟動 ---------- */
 $("#switch").hidden = !isSeller;
