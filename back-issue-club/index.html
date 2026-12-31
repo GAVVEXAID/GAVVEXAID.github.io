@@ -281,7 +281,7 @@ footer{border-top:var(--bd);background:var(--card);padding:22px 0 104px;font-siz
     <button class="btn b" data-act="publish">下載上線版 index.html</button>
   </div>
   <section class="panel"><h2>商品管理</h2>
-    <div class="in" style="padding-bottom:12px"><input id="aq" type="search" placeholder="搜尋商品" aria-label="搜尋後台商品"></div>
+    <div class="in" style="padding-bottom:12px"><p class="hint" style="margin-bottom:10px">網站訂單會自動下架，不用按。「私下售出」只用在不是從網站賣掉的書。</p><input id="aq" type="search" placeholder="搜尋商品" aria-label="搜尋後台商品"></div>
     <ul class="rows" id="rows"></ul></section>
   <div class="two">
     <section class="panel"><h2>成本毛利試算</h2><form class="in form" id="calc">
@@ -344,7 +344,7 @@ footer{border-top:var(--bd);background:var(--card);padding:22px 0 104px;font-siz
   <label class="f"><span>成本</span><input name="cost" type="number" inputmode="decimal" min="0" step="any"></label>
   <div class="out full" id="mOut" aria-live="polite"></div>
   <label class="f"><span>原價（特價時填）</span><input name="was" type="number" inputmode="numeric" min="0"></label>
-  <label class="f"><span>庫存</span><input name="stock" type="number" inputmode="numeric" min="0" step="1" required=""></label>
+  <label class="f"><span>上架數量</span><input name="stock" type="number" inputmode="numeric" min="0" step="1" required=""></label>
   <label class="f"><span>出版年份</span><input name="year" maxlength="20" placeholder="1992"></label>
   <label class="f" id="booksF"><span>盲包本數</span><input name="books" type="number" inputmode="numeric" min="1" step="1"></label>
   <label class="f full"><span>搜尋標籤（用逗號分開）</span><input name="tags" placeholder="蜘蛛人, Spider-Man"></label>
@@ -362,7 +362,7 @@ footer{border-top:var(--bd);background:var(--card);padding:22px 0 104px;font-siz
 
 <!-- 商品資料：後台「下載上線版」會改寫這一段 -->
 <script type="application/json" id="vault-data">
-{"public":true,"publishedAt":1798709556947,"settings":{"name":"Back Issue Club 美漫挖寶所","tagline":"從美國挖回來的老漫畫，每一本都等著被你翻開！","ig":"ren_w.j.x__","threads":"ren_w.j.x__","ship":38,"free":0,"pack":"每本裝入 OPP 透明保護袋，再用 A4 瓦楞紙板加固防折，7-11 賣貨便寄出。","store":"https://myship.7-11.com.tw/cart/confirm/GM2612312077691","orderApi":"https://script.google.com/macros/s/AKfycbzCGt140RU8ciohe4XIHdVOWm4aIxLici9rkYMYYF0HJlVJkLe-gYcMaEVBcvKmUi2Suw/exec","tiers":"A380=380\nA350=350\nB280=280\nB250=250\nC300=300\n精裝580=580\n精裝480=480","state":"皆為美國進口的二手原版漫畫，會有自然的歲月痕跡。想先看實拍細節，歡迎私訊。"},"products":[{"id":"spider-man-1","title":"蜘蛛人經典刊 #1","pub":"Marvel","type":"single","year":"1990","price":380,"was":0,"stock":1,"books":1,"hot":true,"tags":"蜘蛛人, Spider-Man, Peter Parker","note":"","link":"","img":"","added":9},{"id":"x-men-1","title":"X戰警 #1","pub":"Marvel","type":"single","year":"1991","price":350,"was":0,"stock":1,"books":1,"hot":true,"tags":"X戰警, X-Men, 金鋼狼, Wolverine, 萬磁王, Magneto","note":"","link":"","img":"","added":8},{"id":"batman-classic","title":"蝙蝠俠經典封面","pub":"DC","type":"single","year":"1989","price":280,"was":0,"stock":1,"books":1,"hot":false,"tags":"蝙蝠俠, Batman, 高譚市, Gotham","note":"","link":"","img":"","added":7},{"id":"venom-special","title":"猛毒 Venom 特刊","pub":"Marvel","type":"single","year":"1993","price":350,"was":0,"stock":1,"books":1,"hot":true,"tags":"猛毒, Venom, Eddie Brock, 蜘蛛人","note":"","link":"","img":"","added":6},{"id":"tmnt-retro","title":"忍者龜 TMNT 懷舊刊","pub":"Image","type":"single","year":"1996","price":250,"was":0,"stock":1,"books":1,"hot":false,"tags":"忍者龜, TMNT, Ninja Turtles","note":"","link":"","img":"","added":5},{"id":"cable-1","title":"機堡 Cable #1","pub":"Marvel","type":"single","year":"1993","price":250,"was":0,"stock":1,"books":1,"hot":false,"tags":"機堡, Cable, X戰警, X-Force","note":"","link":"","img":"","added":4},{"id":"death-of-superman","title":"超人之死 Death of Superman","pub":"DC","type":"single","year":"1992","price":380,"was":0,"stock":1,"books":1,"hot":true,"tags":"超人, Superman, 毀滅日, Doomsday","note":"","link":"","img":"","added":3},{"id":"mystery-pack-3","title":"驚喜美漫盲包（3本入）","pub":"Mixed","type":"blind","year":"年份隨機","price":300,"was":0,"stock":5,"books":3,"hot":true,"tags":"盲包, 福袋, Marvel, DC","note":"3 本入，保證 1 本 Marvel 或 DC，另加 2 本精選。\n內容隨機，每包都不一樣。","link":"","img":"","added":2},{"id":"tpb-hc","title":"熱門角色精裝合訂本（TPB/HC）","pub":"Mixed","type":"tpb","year":"2000s","price":580,"was":0,"stock":1,"books":1,"hot":false,"tags":"精裝, 合訂本, TPB, HC","note":"收錄完整故事線，適合一次看完。","link":"","img":"","added":1}]}
+{"public":true,"publishedAt":1798747933102,"settings":{"name":"Back Issue Club 美漫挖寶所","tagline":"從美國挖回來的老漫畫，每一本都等著被你翻開！","ig":"ren_w.j.x__","threads":"ren_w.j.x__","ship":38,"free":0,"pack":"每本裝入 OPP 透明保護袋，再用 A4 瓦楞紙板加固防折，7-11 賣貨便寄出。","store":"https://myship.7-11.com.tw/cart/confirm/GM2612312077691","orderApi":"https://script.google.com/macros/s/AKfycbzCGt140RU8ciohe4XIHdVOWm4aIxLici9rkYMYYF0HJlVJkLe-gYcMaEVBcvKmUi2Suw/exec","tiers":"A380=380\nA350=350\nB280=280\nB250=250\nC300=300\n精裝580=580\n精裝480=480","state":"皆為美國進口的二手原版漫畫，會有自然的歲月痕跡。想先看實拍細節，歡迎私訊。"},"products":[{"id":"spider-man-1","title":"蜘蛛人經典刊 #1","pub":"Marvel","type":"single","year":"1990","price":380,"was":0,"stock":1,"books":1,"hot":true,"tags":"蜘蛛人, Spider-Man, Peter Parker","note":"","link":"","img":"","added":9},{"id":"x-men-1","title":"X戰警 #1","pub":"Marvel","type":"single","year":"1991","price":350,"was":0,"stock":1,"books":1,"hot":true,"tags":"X戰警, X-Men, 金鋼狼, Wolverine, 萬磁王, Magneto","note":"","link":"","img":"","added":8},{"id":"batman-classic","title":"蝙蝠俠經典封面","pub":"DC","type":"single","year":"1989","price":280,"was":0,"stock":1,"books":1,"hot":false,"tags":"蝙蝠俠, Batman, 高譚市, Gotham","note":"","link":"","img":"","added":7},{"id":"venom-special","title":"猛毒 Venom 特刊","pub":"Marvel","type":"single","year":"1993","price":350,"was":0,"stock":1,"books":1,"hot":true,"tags":"猛毒, Venom, Eddie Brock, 蜘蛛人","note":"","link":"","img":"","added":6},{"id":"tmnt-retro","title":"忍者龜 TMNT 懷舊刊","pub":"Image","type":"single","year":"1996","price":250,"was":0,"stock":1,"books":1,"hot":false,"tags":"忍者龜, TMNT, Ninja Turtles","note":"","link":"","img":"","added":5},{"id":"cable-1","title":"機堡 Cable #1","pub":"Marvel","type":"single","year":"1993","price":250,"was":0,"stock":1,"books":1,"hot":false,"tags":"機堡, Cable, X戰警, X-Force","note":"","link":"","img":"","added":4},{"id":"death-of-superman","title":"超人之死 Death of Superman","pub":"DC","type":"single","year":"1992","price":380,"was":0,"stock":1,"books":1,"hot":true,"tags":"超人, Superman, 毀滅日, Doomsday","note":"","link":"","img":"","added":3},{"id":"mystery-pack-3","title":"驚喜美漫盲包（3本入）","pub":"Mixed","type":"blind","year":"年份隨機","price":300,"was":0,"stock":5,"books":3,"hot":true,"tags":"盲包, 福袋, Marvel, DC","note":"3 本入，保證 1 本 Marvel 或 DC，另加 2 本精選。\n內容隨機，每包都不一樣。","link":"","img":"","added":2},{"id":"tpb-hc","title":"熱門角色精裝合訂本（TPB/HC）","pub":"Mixed","type":"tpb","year":"2000s","price":580,"was":0,"stock":1,"books":1,"hot":false,"tags":"精裝, 合訂本, TPB, HC","note":"收錄完整故事線，適合一次看完。","link":"","img":"","added":1}]}
 </script>
 
 <script>
@@ -381,7 +381,7 @@ const store = {
   get(k){ try { return JSON.parse(localStorage.getItem(k)); } catch { return null; } },
   set(k, v){ try { localStorage.setItem(k, JSON.stringify(v)); return true; } catch { return false; } }
 };
-const K = {cat:"cv_catalog", cart:"cv_cart", seller:"cv_seller", last:"cv_last"};
+const K = {cat:"cv_catalog", cart:"cv_cart", seller:"cv_seller", last:"cv_last", web:"cv_web"};
 const PUB = {Marvel:"Marvel", DC:"DC", Image:"Image", Indie:"獨立廠牌", Mixed:"綜合"};
 const TYPE = {single:"單行本", blind:"盲包", tpb:"精裝"};
 /* 舊版範例文字：還原舊資料時自動換新 */
@@ -426,6 +426,10 @@ let db = {settings: BAKED.settings, products: BAKED.products};
 let cart = store.get(K.cart); if (!cart || typeof cart !== "object" || Array.isArray(cart)) cart = {};
 let mode = "buyer", cat = "all";
 
+/* 【自動下架】試算表裡的訂單數量：held＝被訂走（含保留中），sold＝已對帳或已結案 */
+let web = {held:{}, sold:{}};
+const qtyOf = (o, id) => Object.hasOwn(o, id) ? Math.max(0, Math.floor(+o[id] || 0)) : 0;
+const avail = p => Math.max(0, p.stock - qtyOf(web.held, p.id));
 const find = id => db.products.find(p => p.id === id);
 const saveDb = () => store.set(K.cat, {...db, lastExport});
 /* 修改資料；空間不足時整個還原 */
@@ -506,12 +510,12 @@ const pubTag = p => `<span class="tag ${p.pub === "Marvel" ? "r" : p.pub === "DC
 const kindTag = p => p.type === "blind" ? `<span class="tag y">盲包</span>` : p.type === "tpb" ? `<span class="tag k">精裝</span>` : "";
 const tagsOf = p => (p.pub === "Mixed" ? "" : pubTag(p)) + kindTag(p) + (p.hot ? `<span class="tag y">熱門</span>` : "") + (p.was > p.price ? `<span class="tag r">特價</span>` : "");
 const unit = p => p.type === "blind" ? "組" : "本";
-const stockTxt = p => p.stock === 1 ? `現貨僅1${unit(p)}` : `現貨${p.stock}${unit(p)}`;
+const stockTxt = p => avail(p) === 1 ? `現貨僅1${unit(p)}` : `現貨${avail(p)}${unit(p)}`;
 const priceHtml = p => `<div class="price ${p.was > p.price ? "sale" : ""}">${money(p.price)}${p.was > p.price ? `<s>${money(p.was)}</s>` : ""}${p.type === "blind" && p.books > 1 ? `<small>平均每本 ${money(p.price / p.books)}</small>` : ""}</div>`;
-const cartBtn = p => p.stock < 1 ? `<button class="btn" disabled>已售出</button>` : cart[p.id] ? `<button class="btn g" data-act="cart">✓ 查看購物車</button>` : `<button class="btn y" data-act="add" data-id="${p.id}">加入購物車</button>`;
+const cartBtn = p => avail(p) < 1 ? `<button class="btn" disabled>已售出</button>` : cart[p.id] ? `<button class="btn g" data-act="cart">✓ 查看購物車</button>` : `<button class="btn y" data-act="add" data-id="${p.id}">加入購物車</button>`;
 const linkOf = p => p.link || db.settings.store;
 const isMyship = u => { try { return /(^|\.)7-11\.com\.tw$/.test(new URL(u).hostname); } catch { return false; } };
-const linkBtn = p => p.link && !db.settings.orderApi && p.stock > 0 ? `<a class="btn b" href="${esc(p.link)}" target="_blank" rel="noopener">賣貨便直接買</a>` : "";
+const linkBtn = p => p.link && !db.settings.orderApi && avail(p) > 0 ? `<a class="btn b" href="${esc(p.link)}" target="_blank" rel="noopener">賣貨便直接買</a>` : "";
 const social = (v, base) => { v = v.trim(); return !v ? "" : httpUrl(v) || (/^@?[\w.]+$/.test(v) ? base + v.replace(/^@/, "") : ""); };
 
 /* ---------- 買家前台 ---------- */
@@ -535,7 +539,7 @@ function renderShop(){
   const ig = social(s.ig, "https://www.instagram.com/"), th = social(s.threads, "https://www.threads.com/@");
   const sb = (u, n) => u ? `<a class="btn" href="${esc(u)}" target="_blank" rel="noopener">${n}</a>` : BAKED.public ? "" : `<button class="btn" data-act="needSocial">${n}</button>`;
   $("#social").innerHTML = sb(ig, "Instagram") + sb(th, "Threads");
-  const live = db.products.filter(p => p.stock > 0).sort((a, b) => b.hot - a.hot || b.added - a.added).slice(0, 3);
+  const live = db.products.filter(p => avail(p) > 0).sort((a, b) => b.hot - a.hot || b.added - a.added).slice(0, 3);
   $("#fan").innerHTML = fanArt + live.map(p => `<button data-act="open" data-id="${p.id}" aria-label="查看 ${esc(p.title)}">${pic(p)}</button>`).join("");
   $("#foot").textContent = `${s.name}・現貨以訂單確認為準。`;
   $("#chips").innerHTML = CATS.map(([v, n]) => `<button class="chip" data-act="cat" data-v="${v}" aria-pressed="${v === cat}">${n}</button>`).join("");
@@ -544,14 +548,14 @@ function renderShop(){
 function renderGrid(){
   const q = $("#q").value, g = $("#fPrice").value, sort = $("#fSort").value;
   const by = {new:(a, b) => b.added - a.added, low:(a, b) => a.price - b.price, high:(a, b) => b.price - a.price, hot:(a, b) => b.hot - a.hot || b.added - a.added}[sort];
-  const list = db.products.filter(p => inCat(p) && inPrice(p, g) && hit(p, q)).sort((a, b) => (a.stock < 1) - (b.stock < 1) || by(a, b));
+  const list = db.products.filter(p => avail(p) > 0 && inCat(p) && inPrice(p, g) && hit(p, q)).sort(by); /* 賣完的書不顯示 */
   $("#count").textContent = `共 ${list.length} 件商品`;
   $("#clear").hidden = !(q || g || cat !== "all");
-  $("#grid").innerHTML = list.map(p => `<article class="card ${p.stock < 1 ? "is-sold" : ""}">
+  $("#grid").innerHTML = list.map(p => `<article class="card ${avail(p) < 1 ? "is-sold" : ""}">
     <button class="cover" data-act="open" data-id="${p.id}" aria-label="查看 ${esc(p.title)} 詳情">${pic(p)}
-      ${p.stock < 1 ? `<span class="soldout"><b>已售出</b></span>` : `<span class="tag g stock">${stockTxt(p)}</span>`}<span class="badges">${tagsOf(p)}</span></button>
+      ${avail(p) < 1 ? `<span class="soldout"><b>已售出</b></span>` : `<span class="tag g stock">${stockTxt(p)}</span>`}<span class="badges">${tagsOf(p)}</span></button>
     <div class="info"><h3>${esc(p.title)}</h3><div class="meta">${[p.year, TYPE[p.type]].filter(Boolean).map(esc).join("・")}</div>${priceHtml(p)}${cartBtn(p)}${p.link ? linkBtn(p) : ""}</div></article>`).join("")
-    || `<div class="empty"><p>${db.products.length ? "沒有符合條件的漫畫，換個角色名或清除篩選看看。" : "目前沒有上架商品。"}</p></div>`;
+    || `<div class="empty"><p>${db.products.some(p => avail(p) > 0) ? "沒有符合條件的漫畫，換個角色名或清除篩選看看。" : "目前沒有上架商品。"}</p></div>`;
 }
 
 /* 商品詳情＋分享連結 */
@@ -559,8 +563,8 @@ let pushed = false;
 const urlWith = id => { const u = new URL(location.href); u.searchParams.delete("item"); u.searchParams.delete("admin"); u.hash = ""; if (id) u.searchParams.set("item", id); return u.href; };
 function fillItem(p){
   $("#iTitle").textContent = p.title; $("#dItem").dataset.id = p.id;
-  $("#iBody").innerHTML = `<div class="big ${p.stock < 1 ? "is-sold" : ""}"><div class="frame">${pic(p)}${p.stock < 1 ? `<span class="soldout"><b>已售出</b></span>` : ""}</div></div>
-    <div class="dt"><div class="row">${tagsOf(p)}${p.stock > 0 ? `<span class="tag g">${stockTxt(p)}</span>` : ""}</div>${priceHtml(p)}
+  $("#iBody").innerHTML = `<div class="big ${avail(p) < 1 ? "is-sold" : ""}"><div class="frame">${pic(p)}${avail(p) < 1 ? `<span class="soldout"><b>已售出</b></span>` : ""}</div></div>
+    <div class="dt"><div class="row">${tagsOf(p)}${avail(p) > 0 ? `<span class="tag g">${stockTxt(p)}</span>` : ""}</div>${priceHtml(p)}
     ${p.year ? `<div><h3>出版年份</h3><p>${esc(p.year)}</p></div>` : ""}
     ${p.note ? `<div><h3>商品介紹</h3><p>${esc(p.note)}</p></div>` : ""}${db.settings.state ? `<div><h3>購買前須知</h3><p>${esc(db.settings.state)}</p></div>` : ""}${db.settings.pack ? `<div><h3>包裝方式</h3><p>${esc(db.settings.pack)}</p></div>` : ""}
     <div class="acts">${cartBtn(p)}${linkBtn(p)}<button class="btn" data-act="share" data-id="${p.id}">複製分享連結</button></div></div>`;
@@ -591,7 +595,7 @@ function totals(){
   return {items, groups, sub, ship, freeShip: items.length > 0 && s.free > 0 && groups.every(g => g.sub >= s.free), total: sub + ship, merged: items.length ? shipOf(sub) : 0, n: items.reduce((t, x) => t + x.n, 0), left: Math.max(0, s.free - sub)};
 }
 function cleanCart(){
-  const c = {}; for (const [id, n] of Object.entries(cart)) { const p = find(id), q = p ? Math.min(Math.floor(num(n)), p.stock) : 0; if (q > 0) c[id] = q; } cart = c;
+  const c = {}; for (const [id, n] of Object.entries(cart)) { const p = find(id), q = p ? Math.min(Math.floor(num(n)), avail(p)) : 0; if (q > 0) c[id] = q; } cart = c;
 }
 function setQty(id, n){ if (n > 0) cart[id] = n; else delete cart[id]; cleanCart(); store.set(K.cart, cart); renderGrid(); renderCart(); if ($("#dItem").open) { const p = find($("#dItem").dataset.id); if (p) fillItem(p); } }
 /* 【訂單回傳】把商品價格換算成賣貨便規格，例如 $380 → A380 ×1；同價沒有時會用多個規格相加 */
@@ -656,13 +660,14 @@ async function submitOrder(){
   if (Array.isArray(res.taken) && res.taken.length) {
     const names = res.taken.map(id => find(id)?.title).filter(Boolean);
     for (const id of res.taken) delete cart[id];
-    store.set(K.cart, cart); renderGrid(); renderCart();
+    store.set(K.cart, cart); syncAt = 0; syncStock(); renderGrid(); renderCart();
     const msg = `「${names.join("」「")}」剛被其他買家訂走，已從購物車移除。`;
     if (totals().n) showErr(msg + "確認後請再送出一次。"); else toast(msg, {bad:true});
     return;
   }
   if (!res.ok) { renderCart(); return showErr("訂單沒有送出，請檢查網路後再按一次。"); }
-  store.set(K.last, view); cart = {}; store.set(K.cart, cart); retry = {key:"", no:""}; renderGrid(); renderCart(); showDone(view);
+  for (const x of o.items) web.held[x.id] = qtyOf(web.held, x.id) + x.qty;
+  store.set(K.web, web); store.set(K.last, view); cart = {}; store.set(K.cart, cart); retry = {key:"", no:""}; renderShop(); renderCart(); showDone(view);
 }
 function showDone(v){
   $("#oTitle").textContent = "已收到您的書單！";
@@ -674,7 +679,7 @@ function renderCart(){
   $("#fab").innerHTML = t.n ? `購物車 ${t.n} 件 <b>${money(t.sub)}</b>` : "購物車";
   $("#cTitle").textContent = `購物車（${t.n} 件）`;
   $("#lines").innerHTML = t.items.map(({p, n}) => `<div class="line"><div class="thumb">${pic(p)}</div><div><h3>${esc(p.title)}</h3>
-    ${p.stock > 1 ? `<div class="step"><button data-act="qty" data-id="${p.id}" data-n="${n - 1}" aria-label="減少一${unit(p)}">−</button><b>${n}</b><button data-act="qty" data-id="${p.id}" data-n="${n + 1}" ${n >= p.stock ? "disabled" : ""} aria-label="增加一${unit(p)}">+</button></div><br>` : ""}
+    ${avail(p) > 1 ? `<div class="step"><button data-act="qty" data-id="${p.id}" data-n="${n - 1}" aria-label="減少一${unit(p)}">−</button><b>${n}</b><button data-act="qty" data-id="${p.id}" data-n="${n + 1}" ${n >= avail(p) ? "disabled" : ""} aria-label="增加一${unit(p)}">+</button></div><br>` : ""}
     <button class="link" data-act="qty" data-id="${p.id}" data-n="0">移除</button></div><div class="n">${money(p.price * n)}</div></div>`).join("")
     || `<div style="padding:48px 0;text-align:center"><p style="font-weight:700;margin-bottom:16px">購物車還是空的，先挑幾本吧。</p><button class="btn y" data-act="close">回去逛店</button></div>`;
   $("#sum").hidden = !t.items.length;
@@ -694,9 +699,9 @@ function renderCart(){
 /* ---------- 賣家後台 ---------- */
 const profit = p => p.cost === null ? null : p.price - p.cost;
 function renderAdmin(){
-  const ps = db.products, stock = ps.reduce((t, p) => t + p.stock, 0), miss = ps.filter(p => p.cost === null && p.stock > 0).length;
-  const costSum = ps.reduce((t, p) => t + (p.cost || 0) * p.stock, 0), est = ps.reduce((t, p) => t + (profit(p) || 0) * p.stock, 0);
-  const earned = ps.reduce((t, p) => t + p.sales.reduce((a, s) => a + (s.c === null ? 0 : s.p - s.c), 0), 0);
+  const ps = db.products, stock = ps.reduce((t, p) => t + avail(p), 0), miss = ps.filter(p => p.cost === null && avail(p) > 0).length;
+  const costSum = ps.reduce((t, p) => t + (p.cost || 0) * avail(p), 0), est = ps.reduce((t, p) => t + (profit(p) || 0) * avail(p), 0);
+  const earned = ps.reduce((t, p) => t + p.sales.reduce((a, s) => a + (s.c === null ? 0 : s.p - s.c), 0) + (profit(p) || 0) * qtyOf(web.sold, p.id), 0);
   $("#stats").innerHTML = `<div><span>現貨件數</span><b>${stock}</b></div><div><span>庫存成本</span><b>${money(costSum)}</b></div><div><span>現貨預估毛利</span><b>${money(est)}</b>${miss ? `<span class="neg">${miss} 項未填成本，未計入</span>` : ""}</div><div class="g"><span>已賺毛利</span><b>${money(earned)}</b></div>`;
   const dirty = JSON.stringify(publicPart(db)) !== JSON.stringify(publicPart(BAKED));
   const newer = BAKED.public && BAKED.publishedAt > lastExport && store.get(K.cat) && dirty;
@@ -704,9 +709,9 @@ function renderAdmin(){
     : !BAKED.public ? `<div class="notice"><p><b>這是初始版，原始碼裡看得到範例成本。</b>改好商品後按「下載上線版 index.html」，用它覆蓋網站上的檔案。上線版不含成本，也不會對買家顯示後台按鈕；你自己要進後台時，在網址後面加上 <b>?admin=1</b>。</p></div>`
     : dirty ? `<div class="notice"><p><b>有修改還沒上線。</b>買家現在看到的仍是舊版。下載上線版後，用它覆蓋網站上的 index.html。</p></div>`
     : `<div class="notice ok"><p><b>線上版已是最新。</b></p></div>`;
-  const noLink = ps.filter(p => p.stock > 0 && !linkOf(p)).length;
+  const noLink = ps.filter(p => avail(p) > 0 && !linkOf(p)).length;
   if (noLink) $("#notice").insertAdjacentHTML("afterbegin", `<div class="notice"><p><b>${noLink} 件現貨還不能線上結帳。</b>貼上全店共用的賣貨便賣場連結，或逐件補上連結。沒有連結的商品，買家只能私訊下單。</p><button class="btn sm y" data-act="setStore">填共用賣場連結</button></div>`);
-  const odd = tierList().length ? ps.filter(p => p.stock > 0 && !p.link && !tiersFor(p)) : [];
+  const odd = tierList().length ? ps.filter(p => avail(p) > 0 && !p.link && !tiersFor(p)) : [];
   if (odd.length) $("#notice").insertAdjacentHTML("afterbegin", `<div class="notice"><p><b>${odd.length} 件商品的價格對不到賣貨便規格：</b>${odd.slice(0, 5).map(p => `${esc(p.title)}（${money(p.price)}）`).join("、")}${odd.length > 5 ? "…" : ""}。請改售價，或在店鋪設定新增規格。</p></div>`);
   $("#shipLbl").textContent = `由我吸收運費 ${money(db.settings.ship)}（免運訂單）`;
   let len = 0; try { for (let i = 0; i < localStorage.length; i++) { const k = localStorage.key(i); len += k.length + localStorage.getItem(k).length; } } catch {}
@@ -717,8 +722,8 @@ function renderAdmin(){
 function renderRows(){
   const q = $("#aq").value;
   $("#rows").innerHTML = db.products.filter(p => hit(p, q)).sort((a, b) => b.added - a.added).map(p => { const m = profit(p); return `<li><div class="thumb">${pic(p)}</div>
-    <div style="min-width:0"><h3>${esc(p.title)}</h3><div class="nums"><span>等級 <b>${p.grade}</b></span><span>售價 <b>${money(p.price)}</b></span><span>成本 <b>${p.cost === null ? "未填" : money(p.cost)}</b></span>${m === null ? "" : `<span class="${m < 0 ? "neg" : "pos"}">毛利 <b>${money(m)}${p.price ? `（${Math.round(m / p.price * 100)}%）` : ""}</b></span>`}<span>庫存 <b>${p.stock}</b></span>${p.sales.length ? `<span>已售 <b>${p.sales.length}</b></span>` : ""}</div></div>
-    <div class="ra">${p.stock > 0 ? `<button class="btn sm g" data-act="sell" data-id="${p.id}">售出 1 ${unit(p)}</button>` : `<span class="tag k" style="align-self:center">已售出</span>`}${p.stock > 0 && !linkOf(p) ? `<button class="btn sm y" data-act="addLink" data-id="${p.id}">補賣貨便連結</button>` : ""}<button class="btn sm" data-act="edit" data-id="${p.id}">編輯</button><button class="btn sm" data-act="dup" data-id="${p.id}">複製一筆</button><button class="btn sm r" data-act="del" data-id="${p.id}">刪除</button></div></li>`; }).join("") || `<li style="display:block">沒有商品。</li>`;
+    <div style="min-width:0"><h3>${esc(p.title)}</h3><div class="nums"><span>等級 <b>${p.grade}</b></span><span>售價 <b>${money(p.price)}</b></span><span>成本 <b>${p.cost === null ? "未填" : money(p.cost)}</b></span>${m === null ? "" : `<span class="${m < 0 ? "neg" : "pos"}">毛利 <b>${money(m)}${p.price ? `（${Math.round(m / p.price * 100)}%）` : ""}</b></span>`}<span>庫存 <b>${avail(p)}</b></span>${qtyOf(web.held, p.id) ? `<span>網站訂走 <b>${qtyOf(web.held, p.id)}</b></span>` : ""}${p.sales.length ? `<span>私下售出 <b>${p.sales.length}</b></span>` : ""}</div></div>
+    <div class="ra">${avail(p) > 0 ? `<button class="btn sm g" data-act="sell" data-id="${p.id}">私下售出 1 ${unit(p)}</button>` : `<span class="tag k" style="align-self:center">已售出</span>`}${avail(p) > 0 && !linkOf(p) ? `<button class="btn sm y" data-act="addLink" data-id="${p.id}">補賣貨便連結</button>` : ""}<button class="btn sm" data-act="edit" data-id="${p.id}">編輯</button><button class="btn sm" data-act="dup" data-id="${p.id}">複製一筆</button><button class="btn sm r" data-act="del" data-id="${p.id}">刪除</button></div></li>`; }).join("") || `<li style="display:block">沒有商品。</li>`;
 }
 function fillSettings(){ const f = $("#setForm"); for (const [k, v] of Object.entries(db.settings)) if (f.elements[k]) f.elements[k].value = v; }
 function calcVals(){
@@ -731,9 +736,9 @@ function calc(){
   $("#calcOut").innerHTML = `每本進貨成本 ${"$" + +c.unitCost.toFixed(1)}，加計後總成本 ${"$" + +c.cost.toFixed(1)}<br>每本毛利 <b class="${c.gain < 0 ? "neg" : "pos"}">${money(c.gain)}</b>${c.price ? `，毛利率 <b>${Math.round(c.gain / c.price * 100)}%</b>` : ""}<br>${c.sug === null ? "目標毛利率加手續費不能達到 100%" : `達到目標毛利率的建議售價 <b>${money(c.sug)}</b>`}`;
 }
 function listText(){
-  const live = db.products.filter(p => p.stock > 0).sort((a, b) => b.added - a.added), s = db.settings;
+  const live = db.products.filter(p => avail(p) > 0).sort((a, b) => b.added - a.added), s = db.settings;
   const groups = [["Marvel", p => p.type === "single" && p.pub === "Marvel"], ["DC", p => p.type === "single" && p.pub === "DC"], ["Image & 獨立廠牌", p => p.type === "single" && !["Marvel","DC"].includes(p.pub)], ["精裝／合訂本", p => p.type === "tpb"], ["驚喜盲包", p => p.type === "blind"]];
-  return [`🔥 ${s.name} 現貨清單`, ...groups.flatMap(([n, f]) => { const g = live.filter(f); return g.length ? ["", `【${n}】`, ...g.map(p => `・${p.title} ${money(p.price)}${p.stock > 1 ? `，剩 ${p.stock} ${unit(p)}` : ""}`)] : []; }),
+  return [`🔥 ${s.name} 現貨清單`, ...groups.flatMap(([n, f]) => { const g = live.filter(f); return g.length ? ["", `【${n}】`, ...g.map(p => `・${p.title} ${money(p.price)}${avail(p) > 1 ? `，剩 ${avail(p)} ${unit(p)}` : ""}`)] : []; }),
     "", s.free > 0 ? `7-11 賣貨便滿 ${money(s.free)} 免運` : "7-11 賣貨便出貨", "想要哪本直接私訊我！", ...(location.protocol.startsWith("http") ? [urlWith()] : [])].join("\n");
 }
 function publish(){
@@ -810,7 +815,7 @@ const ACT = {
   clear(){ $("#q").value = $("#fPrice").value = ""; cat = "all"; renderShop(); },
   open(b){ openItem(b.dataset.id); },
   add(b){ setQty(b.dataset.id, 1); toast("已加入購物車"); },
-  cart(){ renderCart(); openDlg("#dCart"); },
+  cart(){ renderCart(); openDlg("#dCart"); syncStock(); },
   qty(b){ setQty(b.dataset.id, +b.dataset.n); },
   submitOrder, reopen(){ showDone(store.get(K.last)); },
   share(b){ copy(urlWith(b.dataset.id), location.protocol.startsWith("http") ? "已複製分享連結" : "已複製，但要先把網站上線，別人才打得開"); },
@@ -834,10 +839,36 @@ document.addEventListener("click", e => {
 document.querySelectorAll("dialog").forEach(d => d.addEventListener("close", () => { if (!document.querySelector("dialog[open]")) document.body.classList.remove("lock"); }));
 $("#q").addEventListener("input", renderGrid); $("#fPrice").addEventListener("change", renderGrid); $("#fSort").addEventListener("change", renderGrid); $("#aq").addEventListener("input", renderRows);
 
+/* 【自動下架】開啟網站、回到網站、打開購物車時，向試算表更新一次 */
+let syncAt = 0;
+function useWeb(d){
+  const obj = o => o && typeof o === "object" && !Array.isArray(o) ? o : {};
+  web = {held:obj(d.held), sold:obj(d.sold)};
+}
+async function syncStock(){
+  if (!db.settings.orderApi || sending || Date.now() - syncAt < 20000) return;
+  syncAt = Date.now();
+  const c = new AbortController(), timer = setTimeout(() => c.abort(), 15000);
+  try {
+    const d = await (await fetch(db.settings.orderApi + "?list=1", {signal:c.signal})).json();
+    if (!d || !d.held || sending) return;
+    const was = JSON.stringify(web), inCart = Object.keys(cart);
+    useWeb(d); store.set(K.web, web);
+    if (JSON.stringify(web) === was) return;
+    cleanCart(); store.set(K.cart, cart); renderShop(); renderCart(); if (mode === "seller") renderAdmin();
+    const open = $("#dItem").open && find($("#dItem").dataset.id); if (open) fillItem(open);
+    const gone = inCart.filter(id => !cart[id]).map(id => find(id)?.title).filter(Boolean);
+    if (gone.length) toast(`「${gone.join("」「")}」剛被其他買家訂走，已從購物車移除。`, {bad:true});
+  } catch {} finally { clearTimeout(timer); }
+}
+document.addEventListener("visibilitychange", () => { if (!document.hidden) syncStock(); });
+
 /* ---------- 啟動 ---------- */
+{ const w = store.get(K.web); if (w) useWeb(w); }
 $("#switch").hidden = !isSeller;
 $("#heroArt").innerHTML = heroArt();
 renderAll();
 setMode(isSeller && params.has("admin") && !params.has("item") ? "seller" : "buyer");
 if (params.get("item")) openItem(params.get("item"), false);
+syncStock();
 </script></body></html>
