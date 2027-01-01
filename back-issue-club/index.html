@@ -71,11 +71,17 @@ input[type=checkbox]{width:24px;height:24px;accent-color:var(--red);flex:none}
 .bubble::before,.bubble::after{content:"";position:absolute;left:52px;top:-25px;border:solid transparent;border-width:0 6px 26px 24px;border-bottom-color:var(--ink)}
 .bubble::after{left:58px;top:-14px;border-width:0 4px 18px 15px;border-bottom-color:#fff}
 .social{display:flex;flex-wrap:wrap;gap:12px;margin-top:18px}
-.fan{display:none}
+.hero .wrap{grid-template-columns:minmax(0,1fr)}.hero .wrap>div:first-child{position:relative;z-index:2}
+.fan{display:flex;justify-content:center;align-items:center;height:236px;margin-top:22px;position:relative}
+.fan>svg{position:absolute;width:340px;height:280px;left:50%;top:50%;transform:translate(-50%,-50%);overflow:visible;pointer-events:none}
+.fan button{position:relative;width:108px;height:162px;flex:none;padding:0;border:3px solid var(--ink);box-shadow:4px 4px 0 var(--ink);background:#fff;transition:transform .16s}
+.fan button:nth-of-type(1){transform:rotate(-10deg) translate(16px,8px)}
+.fan button:nth-of-type(2){z-index:1;transform:translateY(-6px)}
+.fan button:nth-of-type(3){transform:rotate(10deg) translate(-16px,8px)}
 @media(min-width:900px){
   .hero .wrap{grid-template-columns:1.2fr 1fr;align-items:center;padding-top:44px;padding-bottom:112px}
   .bubble{font-size:20px;margin-top:22px}
-  .fan{display:flex;justify-content:center;align-items:center;height:400px;position:relative}
+  .fan{height:400px;margin-top:0}
   .fan>svg{position:absolute;width:680px;height:560px;left:50%;top:50%;transform:translate(-50%,-50%);overflow:visible}
   .fan button{position:relative;width:186px;height:279px;flex:none;padding:0;border:4px solid var(--ink);box-shadow:7px 7px 0 var(--ink);background:#fff;transition:transform .16s}
   .fan button:nth-of-type(1){transform:rotate(-12deg) translate(44px,14px)}
@@ -362,7 +368,7 @@ footer{border-top:var(--bd);background:var(--card);padding:22px 0 104px;font-siz
 
 <!-- 商品資料：後台「下載上線版」會改寫這一段 -->
 <script type="application/json" id="vault-data">
-{"public":true,"publishedAt":1798747933102,"settings":{"name":"Back Issue Club 美漫挖寶所","tagline":"從美國挖回來的老漫畫，每一本都等著被你翻開！","ig":"ren_w.j.x__","threads":"ren_w.j.x__","ship":38,"free":0,"pack":"每本裝入 OPP 透明保護袋，再用 A4 瓦楞紙板加固防折，7-11 賣貨便寄出。","store":"https://myship.7-11.com.tw/cart/confirm/GM2612312077691","orderApi":"https://script.google.com/macros/s/AKfycbzCGt140RU8ciohe4XIHdVOWm4aIxLici9rkYMYYF0HJlVJkLe-gYcMaEVBcvKmUi2Suw/exec","tiers":"A380=380\nA350=350\nB280=280\nB250=250\nC300=300\n精裝580=580\n精裝480=480","state":"皆為美國進口的二手原版漫畫，會有自然的歲月痕跡。想先看實拍細節，歡迎私訊。"},"products":[{"id":"spider-man-1","title":"蜘蛛人經典刊 #1","pub":"Marvel","type":"single","year":"1990","price":380,"was":0,"stock":1,"books":1,"hot":true,"tags":"蜘蛛人, Spider-Man, Peter Parker","note":"","link":"","img":"","added":9},{"id":"x-men-1","title":"X戰警 #1","pub":"Marvel","type":"single","year":"1991","price":350,"was":0,"stock":1,"books":1,"hot":true,"tags":"X戰警, X-Men, 金鋼狼, Wolverine, 萬磁王, Magneto","note":"","link":"","img":"","added":8},{"id":"batman-classic","title":"蝙蝠俠經典封面","pub":"DC","type":"single","year":"1989","price":280,"was":0,"stock":1,"books":1,"hot":false,"tags":"蝙蝠俠, Batman, 高譚市, Gotham","note":"","link":"","img":"","added":7},{"id":"venom-special","title":"猛毒 Venom 特刊","pub":"Marvel","type":"single","year":"1993","price":350,"was":0,"stock":1,"books":1,"hot":true,"tags":"猛毒, Venom, Eddie Brock, 蜘蛛人","note":"","link":"","img":"","added":6},{"id":"tmnt-retro","title":"忍者龜 TMNT 懷舊刊","pub":"Image","type":"single","year":"1996","price":250,"was":0,"stock":1,"books":1,"hot":false,"tags":"忍者龜, TMNT, Ninja Turtles","note":"","link":"","img":"","added":5},{"id":"cable-1","title":"機堡 Cable #1","pub":"Marvel","type":"single","year":"1993","price":250,"was":0,"stock":1,"books":1,"hot":false,"tags":"機堡, Cable, X戰警, X-Force","note":"","link":"","img":"","added":4},{"id":"death-of-superman","title":"超人之死 Death of Superman","pub":"DC","type":"single","year":"1992","price":380,"was":0,"stock":1,"books":1,"hot":true,"tags":"超人, Superman, 毀滅日, Doomsday","note":"","link":"","img":"","added":3},{"id":"mystery-pack-3","title":"驚喜美漫盲包（3本入）","pub":"Mixed","type":"blind","year":"年份隨機","price":300,"was":0,"stock":5,"books":3,"hot":true,"tags":"盲包, 福袋, Marvel, DC","note":"3 本入，保證 1 本 Marvel 或 DC，另加 2 本精選。\n內容隨機，每包都不一樣。","link":"","img":"","added":2},{"id":"tpb-hc","title":"熱門角色精裝合訂本（TPB/HC）","pub":"Mixed","type":"tpb","year":"2000s","price":580,"was":0,"stock":1,"books":1,"hot":false,"tags":"精裝, 合訂本, TPB, HC","note":"收錄完整故事線，適合一次看完。","link":"","img":"","added":1}]}
+{"public":true,"publishedAt":1798816229485,"settings":{"name":"Back Issue Club 美漫挖寶所","tagline":"從美國挖回來的老漫畫，每一本都等著被你翻開！","ig":"ren_w.j.x__","threads":"ren_w.j.x__","ship":38,"free":0,"pack":"每本裝入 OPP 透明保護袋，再用 A4 瓦楞紙板加固防折，7-11 賣貨便寄出。","store":"https://myship.7-11.com.tw/cart/confirm/GM2612312077691","orderApi":"https://script.google.com/macros/s/AKfycbzCGt140RU8ciohe4XIHdVOWm4aIxLici9rkYMYYF0HJlVJkLe-gYcMaEVBcvKmUi2Suw/exec","tiers":"A380=380\nA350=350\nB280=280\nB250=250\nC300=300\n精裝580=580\n精裝480=480","state":"皆為美國進口的二手原版漫畫，會有自然的歲月痕跡。想先看實拍細節，歡迎私訊。"},"products":[{"id":"spider-man-1","title":"蜘蛛人經典刊 #1","pub":"Marvel","type":"single","year":"1990","price":380,"was":0,"stock":1,"books":1,"hot":true,"tags":"蜘蛛人, Spider-Man, Peter Parker","note":"","link":"","img":"","added":9},{"id":"x-men-1","title":"X戰警 #1","pub":"Marvel","type":"single","year":"1991","price":350,"was":0,"stock":1,"books":1,"hot":true,"tags":"X戰警, X-Men, 金鋼狼, Wolverine, 萬磁王, Magneto","note":"","link":"","img":"","added":8},{"id":"batman-classic","title":"蝙蝠俠經典封面","pub":"DC","type":"single","year":"1989","price":280,"was":0,"stock":1,"books":1,"hot":false,"tags":"蝙蝠俠, Batman, 高譚市, Gotham","note":"","link":"","img":"","added":7},{"id":"venom-special","title":"猛毒 Venom 特刊","pub":"Marvel","type":"single","year":"1993","price":350,"was":0,"stock":1,"books":1,"hot":true,"tags":"猛毒, Venom, Eddie Brock, 蜘蛛人","note":"","link":"","img":"","added":6},{"id":"tmnt-retro","title":"忍者龜 TMNT 懷舊刊","pub":"Image","type":"single","year":"1996","price":250,"was":0,"stock":1,"books":1,"hot":false,"tags":"忍者龜, TMNT, Ninja Turtles","note":"","link":"","img":"","added":5},{"id":"cable-1","title":"機堡 Cable #1","pub":"Marvel","type":"single","year":"1993","price":250,"was":0,"stock":1,"books":1,"hot":false,"tags":"機堡, Cable, X戰警, X-Force","note":"","link":"","img":"","added":4},{"id":"death-of-superman","title":"超人之死 Death of Superman","pub":"DC","type":"single","year":"1992","price":380,"was":0,"stock":1,"books":1,"hot":true,"tags":"超人, Superman, 毀滅日, Doomsday","note":"","link":"","img":"","added":3},{"id":"mystery-pack-3","title":"驚喜美漫盲包（3本入）","pub":"Mixed","type":"blind","year":"年份隨機","price":300,"was":0,"stock":5,"books":3,"hot":true,"tags":"盲包, 福袋, Marvel, DC","note":"3 本入，保證 1 本 Marvel 或 DC，另加 2 本精選。\n內容隨機，每包都不一樣。","link":"","img":"","added":2},{"id":"tpb-hc","title":"熱門角色精裝合訂本（TPB/HC）","pub":"Mixed","type":"tpb","year":"2000s","price":580,"was":0,"stock":1,"books":1,"hot":false,"tags":"精裝, 合訂本, TPB, HC","note":"收錄完整故事線，適合一次看完。","link":"","img":"","added":1}]}
 </script>
 
 <script>
@@ -529,6 +535,8 @@ function hit(p, q){
 }
 const inCat = p => ({all:true, Marvel:p.pub === "Marvel", DC:p.pub === "DC", indie:p.pub === "Image" || p.pub === "Indie", tmnt:/忍者龜|tmnt/i.test(p.title + p.tags), tpb:p.type === "tpb", blind:p.type === "blind"}[cat]);
 const inPrice = (p, v) => { if (!v) return true; const [a, b] = v.split("-"); return p.price >= +a && (!b || p.price < +b + 1); };
+/* 招牌的三本：每次開啟網站，從「熱門」裡隨機挑；不足三本時用其他現貨補上 */
+const lucky = new Map(), luck = id => { if (!lucky.has(id)) lucky.set(id, Math.random()); return lucky.get(id); };
 function renderShop(){
   const s = db.settings;
   const sp = s.name.match(/^([\x20-\x7e]*[A-Za-z0-9!?.&'-])\s+([^\x00-\x7e].*)$/), main = sp ? sp[1] : s.name, sub = sp ? sp[2] : "";
@@ -539,7 +547,7 @@ function renderShop(){
   const ig = social(s.ig, "https://www.instagram.com/"), th = social(s.threads, "https://www.threads.com/@");
   const sb = (u, n) => u ? `<a class="btn" href="${esc(u)}" target="_blank" rel="noopener">${n}</a>` : BAKED.public ? "" : `<button class="btn" data-act="needSocial">${n}</button>`;
   $("#social").innerHTML = sb(ig, "Instagram") + sb(th, "Threads");
-  const live = db.products.filter(p => avail(p) > 0).sort((a, b) => b.hot - a.hot || b.added - a.added).slice(0, 3);
+  const live = db.products.filter(p => avail(p) > 0).sort((a, b) => b.hot - a.hot || luck(b.id) - luck(a.id)).slice(0, 3);
   $("#fan").innerHTML = fanArt + live.map(p => `<button data-act="open" data-id="${p.id}" aria-label="查看 ${esc(p.title)}">${pic(p)}</button>`).join("");
   $("#foot").textContent = `${s.name}・現貨以訂單確認為準。`;
   $("#chips").innerHTML = CATS.map(([v, n]) => `<button class="chip" data-act="cat" data-v="${v}" aria-pressed="${v === cat}">${n}</button>`).join("");
